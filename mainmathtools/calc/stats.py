@@ -1,10 +1,10 @@
+#статистика по списку чисел
 import math
 
 MAX_COUNT = 20
 MAX_ABS = 10000
 
-
-def parse_numbers(lines):
+def parse_numbers(lines): #читает строки 
     """Прочитать числа и проверить, подходят ли они."""
     numbers = []
 

@@ -1,3 +1,4 @@
+#сумма ряда
 import math
 
 MAX_TERMS = 10000
@@ -22,7 +23,7 @@ FORMULAS = {
     "sqplus": (sqplus, "S = 1/(1^2+1) - 1/(2^2+1) + 1/(3^2+1) - ..."),
 }
 
-def sum_by_count(term, count):
+def sum_by_count(term, count): #складывает слагаемые с первого до указанного номера
     """сложить заданное число слагаемых."""
     if not 1 <= count <= MAX_TERMS:
         raise ValueError("количество слагаемых вне диапазона")
@@ -33,7 +34,7 @@ def sum_by_count(term, count):
 
     return result, count
 
-def sum_by_eps(term, eps):
+def sum_by_eps(term, eps):#добавляет  слагаемое, потом проверяет его модуль
     """сложить ряд до первого достаточно малого слагаемого."""
     if not 0 < eps <= MAX_EPS:
         raise ValueError("точность вне диапазона")

@@ -1,7 +1,7 @@
 import argparse
 from calc import series, integrate
 
-def build_parser():
+def build_parser(): #что пользователь может написать в терминале
     """Описать команду solve и ее параметры"""
     parser = argparse.ArgumentParser(
         prog="mathtool",
