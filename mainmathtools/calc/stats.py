@@ -7,8 +7,8 @@ MAX_ABS = 10000
 def parse_numbers(lines): #читает строки 
     """Прочитать числа и проверить, подходят ли они."""
     numbers = []
-
-    for line in lines:
+    #читаем строки по очереди и проверяем каждое число
+    for line in lines: #берем строки по очереди
         for word in line.split():
             try:
                 value = float(word)
@@ -42,7 +42,7 @@ def total(numbers):
 
 def mean(numbers):
     """Найти среднее арифметическое."""
-    return total(numbers) / len(numbers)
+    return total(numbers) / len(numbers) #sum/kolvo
 
 def minimum(numbers):
     """Найти наименьшее число."""

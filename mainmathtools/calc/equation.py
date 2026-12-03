@@ -1,8 +1,9 @@
+#решение уравнений
 import math
 
 MAX_VALUE = 10000
 
-def valid(a, b, c):
+def valid(a, b, c): #проверяет коэффициент 
     for name, value in {"A": a, "B": b, "C": c}.items():
         if abs(value) > MAX_VALUE:
             raise ValueError(f"коэффициент {name} вне допустимого диапазона")

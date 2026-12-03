@@ -5,7 +5,7 @@ MAX_TERMS = 10000
 MAX_EPS = 0.0001
 MAX_ITERATIONS = 100000
 DIGITS = math.ceil(-math.log10(MAX_EPS))
-
+#чередуем знаки слагаемых плюс для нечётных номеров, минус для чётных.
 def sign(n):
     """вернуть знак слагаемого с номером n."""
     return -1 if n % 2 == 0 else 1
