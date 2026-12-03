@@ -11,6 +11,7 @@ def root(x):
     """вычислить квадратный корень из x² + 1."""
     return math.sqrt(x * x + 1)
 
+
 FUNCTIONS = {
     "ratio": (ratio, "F(x) = x / (x + 1)", 0, 20, True),
     "root": (root, "F(x) = sqrt(x^2 + 1)", -5, 5, False),

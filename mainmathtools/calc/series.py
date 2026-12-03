@@ -18,6 +18,7 @@ def sqplus(n):
     """вычислить слагаемое ряда sqplus."""
     return sign(n) / (n * n + 1)
 
+
 FORMULAS = {
     "third": (third, "S = 1/3 - 1/6 + 1/9 - ..."),
     "sqplus": (sqplus, "S = 1/(1^2+1) - 1/(2^2+1) + 1/(3^2+1) - ..."),
