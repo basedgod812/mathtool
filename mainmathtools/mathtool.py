@@ -106,8 +106,13 @@ def handle_fill(args):
     write_array(values, args.output)
 
 def handle_sort(args):
-    """Заглушка команды sort."""
-    raise ValueError("команда пока не реализована")
+    """Выбрать метод и направление сортировки."""
+    values = read_array(args.input)
+    descending = args.order == "desc"
+    method = sorting.METHODS[args.method]
+    method(values, descending)
+    write_array(values, args.output)
+    print("Массив отсортирован.")
 
 def handle_search(args):
     """Заглушка команды search."""
