@@ -29,7 +29,19 @@ def selection(values, descending=False):
         # Переносим выбранное число на позицию i.
         values[i], values[best] = values[best], values[i]
 
+def insertion(values, descending=False):
+    """Вставлять очередное число в упорядоченную часть."""
+    for i in range(1, len(values)):
+        current = values[i]
+        j = i
+        # Сдвигаем соседей вправо, освобождая место.
+        while j > 0 and wrong_order(values[j - 1], current, descending):
+            values[j] = values[j - 1]
+            j -= 1
+        values[j] = current
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
+    "insertion": insertion,
 }
