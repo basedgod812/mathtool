@@ -1,5 +1,6 @@
 #импорт библиотек
 import sys
+import time
 
 from calc import equation, stats, series, integrate, arrays, sorting
 from cli import build_parser
@@ -100,6 +101,15 @@ def write_array(values, path):
             print(*values, file=file)
         print(f"Записано элементов: {len(values)} в файл {path}")
 
+def measure(name, operation, parameters):
+    """Измерить только расчёт, без чтения и записи."""
+    start = time.perf_counter()
+    # Для сортировки вызов operation(*parameters) означает operation(values, descending).
+    result = operation(*parameters)
+    elapsed = time.perf_counter() - start
+    print(f"Время операции {name}: {elapsed:.6f} с", file=sys.stderr)
+    return result
+
 def handle_fill(args):
     """Создать и вывести массив."""
     values = arrays.fill(args.count, args.min, args.max, args.seed)
@@ -110,7 +120,7 @@ def handle_sort(args):
     values = read_array(args.input)
     descending = args.order == "desc"
     method = sorting.METHODS[args.method]
-    method(values, descending)
+    measure(f"sort ({args.method})", method, [values, descending])
     write_array(values, args.output)
     print("Массив отсортирован.")
 
