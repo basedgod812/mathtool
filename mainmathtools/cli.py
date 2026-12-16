@@ -1,11 +1,11 @@
 import argparse
-from calc import series, integrate
+from calc import series, integrate, arrays, sorting
 
 def build_parser(): #что пользователь может написать в терминале
-    """Описать команду solve и ее параметры"""
+    """Описать команды приложения и их параметры"""
     parser = argparse.ArgumentParser(
         prog="mathtool",
-        description = "решение уравнений"
+        description = "Вычисления и обработка массивов"
     )
     command = parser.add_subparsers(dest="command")#создает место для команд
 
@@ -43,4 +43,21 @@ def build_parser(): #что пользователь может написать
     integral.add_argument(
         "--steps", required=True, type=int, help="Число прямоугольников"
     )
+
+    fill = command.add_parser("fill", help="Создать массив", allow_abbrev=False)
+    fill.add_argument("-c", "--count", type=int, required=True, help="Количество чисел")
+    fill.add_argument("--min", type=int, default=arrays.MIN_VALUE, help="Нижняя граница")
+    fill.add_argument("--max", type=int, default=arrays.MAX_VALUE, help="Верхняя граница")
+    fill.add_argument("--seed", type=int, help="Начальное значение генератора")
+    fill.add_argument("-o", "--output", help="Файл результата")
+
+    sort = command.add_parser("sort", help="Отсортировать массив", allow_abbrev=False)
+    sort.add_argument("-m", "--method", required=True, choices=sorting.METHODS)
+    sort.add_argument("--order", choices=["asc", "desc"], default="asc")
+    sort.add_argument("-i", "--input", help="Исходный файл")
+    sort.add_argument("-o", "--output", help="Файл результата")
+
+    search = command.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
+    search.add_argument("-v", "--value", type=int, required=True, help="Искомое число")
+    search.add_argument("-i", "--input", help="Файл с числами по возрастанию")
     return parser

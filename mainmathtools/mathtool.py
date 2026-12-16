@@ -1,7 +1,7 @@
 #импорт библиотек
 import sys
 
-from calc import equation, stats, series, integrate
+from calc import equation, stats, series, integrate, arrays, sorting
 from cli import build_parser
 
 def handle_solve(args):
@@ -75,27 +75,47 @@ def handle_integrate(args):
     print(formula)
     print(f"значение интеграла: {result:.4f}")
 
+def handle_fill(args):
+    """Заглушка команды fill."""
+    raise ValueError("команда пока не реализована")
+
+def handle_sort(args):
+    """Заглушка команды sort."""
+    raise ValueError("команда пока не реализована")
+
+def handle_search(args):
+    """Заглушка команды search."""
+    raise ValueError("команда пока не реализована")
+
 HANDLERS = {
-        "solve": handle_solve,
-        "stats": handle_stats,
-        "series": handle_series,
-        "integrate": handle_integrate,
-    }
+    "solve": handle_solve,
+    "stats": handle_stats,
+    "series": handle_series,
+    "integrate": handle_integrate,
+    "fill": handle_fill,
+    "sort": handle_sort,
+    "search": handle_search,
+}
+
 def main():
-    """разобрать команду и запустить её обработчик."""
+    """Разобрать команду и вернуть код завершения."""
     parser = build_parser()
     args = parser.parse_args()
-
     if args.command is None:
         parser.print_help()
         return 0
-
     try:
-        HANDLERS[args.command](args)
-    except ValueError as error:
-        print(f"error: {error}", file=sys.stderr)
+        result = HANDLERS[args.command](args)
+    except (ValueError, OSError) as error:
+        if args.command in ("fill", "sort", "search"):
+            print(f"ОШИБКА: {error}", file=sys.stderr)
+        else:
+            print(f"error: {error}", file=sys.stderr)
         return 1
+    if result is None:
+        return 0
+    return result
 
-    return 0
+
 if __name__ == "__main__":
     sys.exit(main())
