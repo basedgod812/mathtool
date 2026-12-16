@@ -101,8 +101,9 @@ def write_array(values, path):
         print(f"Записано элементов: {len(values)} в файл {path}")
 
 def handle_fill(args):
-    """Заглушка команды fill."""
-    raise ValueError("команда пока не реализована")
+    """Создать и вывести массив."""
+    values = arrays.fill(args.count, args.min, args.max, args.seed)
+    write_array(values, args.output)
 
 def handle_sort(args):
     """Заглушка команды sort."""

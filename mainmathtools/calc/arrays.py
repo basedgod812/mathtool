@@ -25,3 +25,14 @@ def parse_array(text):
             raise ValueError(f"элемент вне диапазона {MIN_VALUE}..{MAX_VALUE}")
         values.append(number)
     return values
+
+def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
+    """Создать список случайных целых чисел, включая обе границы."""
+    check_count(count)
+    if low < MIN_VALUE or high > MAX_VALUE or low > high:
+        raise ValueError(f"нужны границы {MIN_VALUE} <= min <= max <= {MAX_VALUE}")
+    random.seed(seed)
+    values = []
+    for i in range(count):
+        values.append(random.randint(low, high))
+    return values
