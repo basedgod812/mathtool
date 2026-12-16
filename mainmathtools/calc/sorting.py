@@ -40,8 +40,26 @@ def insertion(values, descending=False):
             j -= 1
         values[j] = current
 
+def counting(values, descending=False):
+    """Подсчитать частоты и восстановить список в нужном порядке."""
+    counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
+    for value in values:
+        # Сдвиг превращает число -100 в индекс 0.
+        counts[value - MIN_VALUE] += 1
+
+    # При убывании начинаем со 100 и идём до -100 включительно.
+    numbers = range(MIN_VALUE, MAX_VALUE + 1)
+    if descending:
+        numbers = range(MAX_VALUE, MIN_VALUE - 1, -1)
+    k = 0
+    for number in numbers:
+        for i in range(counts[number - MIN_VALUE]):
+            values[k] = number
+            k += 1
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
+    "counting": counting,
 }
