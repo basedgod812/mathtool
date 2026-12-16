@@ -75,6 +75,31 @@ def handle_integrate(args):
     print(formula)
     print(f"значение интеграла: {result:.4f}")
 
+def read_array(path):
+    """Прочитать числа из файла или до пустой строки с клавиатуры."""
+    if path is not None:
+        with open(path, encoding="utf-8-sig") as file:
+            return arrays.parse_array(file.read())
+
+    print("Введите числа. Для завершения оставьте строку пустой.", file=sys.stderr)
+    lines = []
+    # Цикл сам заканчивается, когда ввод завершён (EOF).
+    for line in sys.stdin:
+        if line.strip() == "":
+            break
+        lines.append(line)
+    return arrays.parse_array(" ".join(lines))
+
+def write_array(values, path):
+    """Напечатать числа через пробел на экране или в файле."""
+    # Звёздочка передаёт числа по одному, без скобок списка.
+    if path is None:
+        print(*values)
+    else:
+        with open(path, "w", encoding="utf-8") as file:
+            print(*values, file=file)
+        print(f"Записано элементов: {len(values)} в файл {path}")
+
 def handle_fill(args):
     """Заглушка команды fill."""
     raise ValueError("команда пока не реализована")
