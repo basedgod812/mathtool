@@ -36,3 +36,24 @@ def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
     for i in range(count):
         values.append(random.randint(low, high))
     return values
+
+def check_order(values):
+    """Проверить соседние числа перед поиском."""
+    for i in range(1, len(values)):
+        if values[i - 1] > values[i]:
+            raise ValueError("массив не упорядочен по возрастанию")
+
+def binary_search(values, target):
+    """Найти индекс числа или вернуть None."""
+    left = 0
+    right = len(values) - 1
+    while left <= right:
+        middle = (left + right) // 2
+        if values[middle] == target:
+            return middle
+        # Отбрасываем половину, где искомого числа быть не может.
+        if values[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+    return None

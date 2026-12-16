@@ -115,8 +115,16 @@ def handle_sort(args):
     print("Массив отсортирован.")
 
 def handle_search(args):
-    """Заглушка команды search."""
-    raise ValueError("команда пока не реализована")
+    """Проверить порядок и показать позицию, начиная с единицы."""
+    if abs(args.value) > arrays.MAX_SEARCH:
+        raise ValueError(f"модуль искомого числа больше {arrays.MAX_SEARCH}")
+    values = read_array(args.input)
+    arrays.check_order(values)
+    index = arrays.binary_search(values, args.value)
+    if index is None:
+        print(f"Значение {args.value} не найдено.", file=sys.stderr)
+        return 1
+    print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
 
 HANDLERS = {
     "solve": handle_solve,
