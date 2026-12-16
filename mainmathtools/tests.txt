@@ -1,7 +1,7 @@
 Проверки лабораторной № 2.
 
 Команда: python3 mathtool.py solve -a 1 -b -3 -c 2
-stdin: <пусто>m  #После запуска ничего вводить с клавиатуры
+stdin: <пусто>  #После запуска ничего вводить с клавиатуры
 stdout:    #Ниже записан обычный вывод программы, который должен быть
 Уравнение квадратное
 D = 1
@@ -32,8 +32,8 @@ stderr: <пусто>
 stdin: <пусто>
 stdout:
 S = 1/(1^2+1) - 1/(2^2+1) + 1/(3^2+1) - ...
-Слагаемых: 6
-Сумма ряда: 0.3526
+слагаемых: 6
+сумма ряда: 0.3526
 stderr: <пусто>
 Код возврата: 0
 
@@ -41,7 +41,7 @@ stderr: <пусто>
 stdin: <пусто>
 stdout:
 F(x) = x / (x + 1)
-Значение интеграла: 16.9459
+значение интеграла: 16.9459
 stderr: <пусто>
 Код возврата: 0
 
@@ -52,5 +52,153 @@ stderr:
 error: коэффициент B вне допустимого диапазона
 Код возврата: 1
 
+Две команды ниже проверяют неизвестное имя функции. Для обеих ожидается ошибка argparse и код 2.
 python3 mathtool.py integrate --func exp --from 0 --to 3 --steps 1000
 python3 mathtool.py series --func triplus --terms 2
+
+Лабораторная № 3. Обработка массивов
+На Mac вместо python можно использовать python3.
+Команды 7 и 8 используют результат команды 4.
+
+1. python mathtool.py fill -c 5 --seed 42
+63 -72 -94 89 -30
+Код возврата: 0
+
+2. python mathtool.py fill -c 0
+ОШИБКА: количество элементов вне диапазона 1..1000000
+Код возврата: 1
+
+3. python mathtool.py sort -m bubble -i example.txt
+-76 -5 24 43 81
+Массив отсортирован.
+Код возврата: 0
+
+4. python mathtool.py sort -m selection -i example.txt -o example_sorted.txt
+Записано элементов: 5 в файл example_sorted.txt
+Массив отсортирован.
+Код возврата: 0
+
+5. python mathtool.py sort -m insertion -i example.txt
+-76 -5 24 43 81
+Массив отсортирован.
+Код возврата: 0
+
+6. python mathtool.py sort -m counting -i example.txt --order desc
+81 43 24 -5 -76
+Массив отсортирован.
+Код возврата: 0
+
+7. python mathtool.py search -v 43 -i example_sorted.txt
+Значение 43 имеет элемент с индексом 4.
+Код возврата: 0
+
+8. python mathtool.py search -v 15 -i example_sorted.txt
+Значение 15 не найдено.
+Код возврата: 1
+
+9. python mathtool.py search -v 43 -i example.txt
+ОШИБКА: массив не упорядочен по возрастанию
+Код возврата: 1
+
+Дополнительные проверки. После ввода чисел нажми Enter ещё раз.
+
+python mathtool.py sort -m bubble --order asc
+Ввод 3, -1, 3, 0 → -1 0 3 3
+Ввод -100 0 100 → -100 0 100
+Ввод 100 0 -100 → -100 0 100
+Ввод 7 → 7
+
+python mathtool.py sort -m bubble --order desc
+Ввод 3, -1, 3, 0 → 3 3 0 -1
+Ввод -100 0 100 → 100 0 -100
+Ввод 100 0 -100 → 100 0 -100
+Ввод 7 → 7
+
+python mathtool.py sort -m selection --order asc
+Ввод 3, -1, 3, 0 → -1 0 3 3
+Ввод -100 0 100 → -100 0 100
+Ввод 100 0 -100 → -100 0 100
+Ввод 7 → 7
+
+python mathtool.py sort -m selection --order desc
+Ввод 3, -1, 3, 0 → 3 3 0 -1
+Ввод -100 0 100 → 100 0 -100
+Ввод 100 0 -100 → 100 0 -100
+Ввод 7 → 7
+
+python mathtool.py sort -m insertion --order asc
+Ввод 3, -1, 3, 0 → -1 0 3 3
+Ввод -100 0 100 → -100 0 100
+Ввод 100 0 -100 → -100 0 100
+Ввод 7 → 7
+
+python mathtool.py sort -m insertion --order desc
+Ввод 3, -1, 3, 0 → 3 3 0 -1
+Ввод -100 0 100 → 100 0 -100
+Ввод 100 0 -100 → 100 0 -100
+Ввод 7 → 7
+
+python mathtool.py sort -m counting --order asc
+Ввод 3, -1, 3, 0 → -1 0 3 3
+Ввод -100 0 100 → -100 0 100
+Ввод 100 0 -100 → -100 0 100
+Ввод 7 → 7
+
+python mathtool.py sort -m counting --order desc
+Ввод 3, -1, 3, 0 → 3 3 0 -1
+Ввод -100 0 100 → 100 0 -100
+Ввод 100 0 -100 → 100 0 -100
+Ввод 7 → 7
+
+Проверки ошибок и границ
+
+python mathtool.py fill -c 4 --min 5 --max 5
+5 5 5 5
+Код возврата: 0
+
+python mathtool.py fill -c 1000001
+ОШИБКА: количество элементов вне диапазона 1..1000000
+Код возврата: 1
+
+python mathtool.py fill -c 2 --min 7 --max 3
+ОШИБКА: нужны границы -100 <= min <= max <= 100
+Код возврата: 1
+
+python mathtool.py search -v 1001
+ОШИБКА: модуль искомого числа больше 1000
+Код возврата: 1
+
+python mathtool.py search -v -100
+Ввод: -100, 2, 100
+Значение -100 имеет элемент с индексом 1.
+Код возврата: 0
+
+python mathtool.py sort -m bubble
+Ввод: 101
+Введите числа. Для завершения оставьте строку пустой.
+ОШИБКА: элемент вне диапазона -100..100
+Код возврата: 1
+
+python mathtool.py sort -m insertion
+Ввод: abc
+Введите числа. Для завершения оставьте строку пустой.
+ОШИБКА: ожидались целые числа
+Код возврата: 1
+
+python mathtool.py sort -m selection
+Ввод: 
+Введите числа. Для завершения оставьте строку пустой.
+ОШИБКА: количество элементов вне диапазона 1..1000000
+Код возврата: 1
+
+python mathtool.py sort -m counting -i missing.txt
+ОШИБКА: [Errno 2] No such file or directory: 'missing.txt'
+Код возврата: 1
+
+python mathtool.py fill -c 3 -o missing/result.txt
+ОШИБКА: [Errno 2] No such file or directory: 'missing/result.txt'
+Код возврата: 1
+
+python mathtool.py sort -m unknown
+argparse сообщает о недопустимом методе
+Код возврата: 2
