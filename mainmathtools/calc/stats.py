@@ -1,4 +1,4 @@
-#статистика по списку чисел
+#читаем числа и считаем статистику по ним
 import math
 
 MAX_COUNT = 20
@@ -9,6 +9,7 @@ def parse_numbers(lines): #читает строки
     numbers = []
     #читаем строки по очереди и проверяем каждое число
     for line in lines: #берем строки по очереди
+        #разбиваем строку на отдельные числа по пробелам
         for word in line.split():
             try:
                 value = float(word)
@@ -18,14 +19,17 @@ def parse_numbers(lines): #читает строки
             if not math.isfinite(value):#проверяет что число конечное
                 raise ValueError("число должно быть конечным")
 
+            #проверяем число по модулю
             if abs(value) > MAX_ABS:
                 raise ValueError("число вне диапазона от -10000 до 10000")
 
+            #проверяем не набрали ли уже 20 чисел
             if len(numbers) == MAX_COUNT:
                 raise ValueError("можно ввести не больше 20 чисел")
 
             numbers.append(value)
 
+    #проверяем не остался ли список пустым
     if not numbers:
         raise ValueError("список чисел пуст")
 
@@ -72,6 +76,7 @@ def sum_squares(numbers):
     """Найти сумму квадратов чисел."""
     result = 0.0
     for number in numbers:
+        #возводим каждое число в квадрат и прибавляем к сумме
         result += number ** 2
     return result
 
@@ -83,6 +88,7 @@ def squared_deviations(numbers):
     """Найти сумму квадратов отклонений от среднего."""
     average = mean(numbers)
     result = 0.0
+    #из каждого числа вычитаем среднее и складываем квадраты разностей
     for number in numbers:
         result += (number - average) ** 2
     return result
@@ -97,11 +103,13 @@ def deviation(numbers):
 
 def sample_deviation(numbers):
     """Найти выборочное стандартное отклонение."""
+    #для одного числа пришлось бы делить на ноль
     if len(numbers) == 1:
         return None
 
     return math.sqrt(squared_deviations(numbers) / (len(numbers) - 1))
 
+#для каждого показателя указываем название, функцию и формат вывода
 INDICATORS = (
     ("Количество", len, "d"),
     ("Сумма", total, ".3f"),
