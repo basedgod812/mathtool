@@ -1,3 +1,4 @@
+#разбор параметров командной строки 
 import argparse
 from calc import series, integrate
 
